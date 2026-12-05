@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -102,67 +103,67 @@
             <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold tracking-wide uppercase mb-3">
                 Camino a tu Primera Comunión • 20-30 min
             </span>
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-800 mb-3">
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-800 mb-3 tracking-tight">
                 Ruta de Encuentro y Amistad
             </h1>
             <p class="text-slate-600 text-base sm:text-lg mb-6 leading-relaxed">
-                ¡Hola! Soy <strong class="text-indigo-600">Leo</strong>, tu guía en esta aventura. Juntos vamos a descubrir que el Sacramento de la Reconciliación no es un examen difícil, sino <strong>el abrazo más grande de Jesús</strong>.
+                ¡Hola! Soy <strong>Leo</strong>, tu guía en esta aventura. Antes de recibir a Jesús en tu Primera Comunión, vamos a descubrir juntos el abrazo más grande de todos: el Sacramento de la Reconciliación.
             </p>
 
-            <form id="start-form" class="space-y-4 text-left max-w-md mx-auto">
-                <div>
-                    <label for="child-name" class="block text-sm font-bold text-slate-700 mb-1.5">
-                        ¿Cómo te llamas? (Para personalizar tu ruta)
+            <!-- Formulario de registro del nombre -->
+            <form id="start-form" class="max-w-sm mx-auto space-y-4">
+                <div class="text-left">
+                    <label for="child-name" class="block text-sm font-bold text-slate-700 mb-1.5 ml-1">
+                        ¿Cómo te llamas? (Escribe tu nombre)
                     </label>
-                    <input type="text" id="child-name" required maxlength="25" placeholder="Escribe tu nombre aquí..." 
-                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition text-slate-800 font-medium text-lg">
+                    <input type="text" id="child-name" required maxlength="25" placeholder="Ej. Sofía, Mateo..." 
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-indigo-100 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none text-slate-800 font-semibold text-base transition">
                 </div>
                 <button type="submit" 
-                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-700 hover:to-sky-600 text-white font-display font-bold text-lg shadow-lg shadow-indigo-500/30 transform transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Comenzar mi Ruta</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-700 hover:to-sky-600 text-white font-display font-extrabold text-lg shadow-lg shadow-indigo-500/25 transform hover:-translate-y-0.5 transition cursor-pointer flex items-center justify-center gap-2">
+                    <span>¡Comenzar mi Ruta!</span>
+                    <span>🚀</span>
                 </button>
             </form>
 
-            <p class="mt-6 text-xs text-slate-400">
-                Subsidio formativo católico • Privado y seguro: tus reflexiones quedan solo en tu dispositivo.
+            <p class="text-xs text-slate-400 mt-6">
+                🔒 Tu recorrido y respuestas son 100% privados en tu dispositivo.
             </p>
         </div>
     </section>
 
-    <!-- APLICACIÓN PRINCIPAL (OCULTA AL INICIO) -->
-    <div id="main-app" class="hidden flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 gap-6">
+    <!-- APLICACIÓN PRINCIPAL (OCULTA HASTA INGRESAR NOMBRE) -->
+    <div id="main-app" class="hidden flex-1 flex flex-col max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 gap-5">
         
-        <!-- BARRA SUPERIOR: PROGRESO Y CONTROLES -->
-        <header class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 flex flex-wrap items-center justify-between gap-4">
+        <!-- BARRA SUPERIOR DE PROGRESO Y CONTROLES -->
+        <header class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-display font-bold text-lg shadow-sm">
-                    ✝
+                <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-display font-extrabold text-xl shadow-sm">
+                    🧭
                 </div>
                 <div>
-                    <h2 class="font-display font-extrabold text-slate-800 text-lg leading-tight">Ruta de <span id="header-user-name" class="text-indigo-600">Amigo</span></h2>
-                    <p class="text-xs text-slate-500 font-medium">Preparación para la Reconciliación</p>
+                    <p class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Explorador/a</p>
+                    <h2 id="header-user-name" class="font-display font-extrabold text-lg text-slate-800 leading-tight">Amigo/a</h2>
                 </div>
             </div>
 
-            <!-- Barra de Progreso y Tarjetas -->
-            <div class="flex items-center gap-4 flex-1 max-w-md">
-                <div class="flex-1">
-                    <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-                        <span>Tu avance</span>
-                        <span id="progress-text">0 de 5 Tarjetas</span>
-                    </div>
-                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
-                        <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
+            <!-- Barra de progreso de tarjetas -->
+            <div class="flex-1 min-w-[200px] max-w-md">
+                <div class="flex justify-between text-xs font-bold text-slate-500 mb-1.5">
+                    <span>Tu Progreso en la Ruta</span>
+                    <span id="progress-text" class="text-indigo-600">0 de 5 Tarjetas</span>
                 </div>
-                
-                <!-- Botón Música Ambiental -->
-                <button id="music-toggle-btn" title="Música suave de reflexión" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition flex items-center gap-1.5 text-xs font-bold cursor-pointer">
-                    <span id="music-icon">🎵</span>
-                    <span class="hidden sm:inline" id="music-label">Música: Off</span>
-                </button>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
             </div>
+            
+            <!-- Botón Música Ambiental -->
+            <button id="music-toggle-btn" title="Música suave de reflexión" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+                <span id="music-icon">🎵</span>
+                <span class="hidden sm:inline" id="music-label">Música: Off</span>
+            </button>
         </header>
 
         <!-- ASISTENTE VIRTUAL "LEO" (BANNER INTERACTIVO) -->
@@ -466,7 +467,7 @@
         }
 
         // ============================================================================
-        // 4. RENDERIZADO DE LA NAVEGACIÓN DE MÓDULOS
+        // 4. RENDERIZADO DE LA BARRA DE MÓDULOS (TARJETAS DESBLOQUEABLES)
         // ============================================================================
         function renderModulesNav() {
             const grid = document.getElementById('modules-grid');
@@ -475,34 +476,35 @@
             modulesData.forEach(mod => {
                 const isUnlocked = mod.id <= appState.unlockedLevel;
                 const isCompleted = appState.completedModules.includes(mod.id);
-                const isCurrent = mod.id === appState.currentModule;
+                const isActive = appState.currentModule === mod.id;
 
                 const card = document.createElement('button');
-                card.disabled = !isUnlocked;
                 card.id = `nav-card-${mod.id}`;
-                card.onclick = () => selectModule(mod.id, true);
+                card.type = 'button';
+                card.disabled = !isUnlocked;
 
-                let baseClasses = "flex-shrink-0 w-[165px] sm:w-[190px] lg:w-auto snap-start text-left p-3 sm:p-4 rounded-2xl border-2 transition-all flex flex-col justify-between relative ";
-                if (!isUnlocked) {
-                    baseClasses += "bg-slate-100/80 border-slate-200 opacity-65 cursor-not-allowed";
-                } else if (isCurrent) {
-                    baseClasses += "bg-white border-indigo-500 shadow-md ring-2 ring-indigo-500/15 cursor-pointer";
+                let borderClass = 'border-slate-200/80 bg-white/70 opacity-60 cursor-not-allowed';
+                if (isActive) {
+                    borderClass = 'border-indigo-500 bg-white ring-2 sm:ring-4 ring-indigo-500/15 shadow-md cursor-pointer';
                 } else if (isCompleted) {
-                    baseClasses += "bg-emerald-50/50 border-emerald-200 hover:border-emerald-400 cursor-pointer";
-                } else {
-                    baseClasses += "bg-white border-slate-200 hover:border-indigo-300 cursor-pointer";
+                    borderClass = 'border-emerald-300 bg-emerald-50/40 hover:bg-white shadow-xs cursor-pointer';
+                } else if (isUnlocked) {
+                    borderClass = 'border-slate-200 bg-white hover:border-indigo-300 shadow-xs cursor-pointer';
                 }
 
-                card.className = baseClasses;
+                card.className = `flex-shrink-0 w-[142px] sm:w-[175px] lg:w-auto snap-center text-left p-2.5 sm:p-3.5 lg:p-4 rounded-2xl border-2 transition-all flex flex-col justify-between gap-1.5 sm:gap-2 ${borderClass}`;
+
+                if (isUnlocked) {
+                    card.addEventListener('click', () => selectModule(mod.id, true));
+                }
+
                 card.innerHTML = `
-                    <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center justify-between w-full">
                         <span class="text-xl sm:text-2xl">${isUnlocked ? mod.icon : '🔒'}</span>
-                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
-                            isCompleted ? 'bg-emerald-100 text-emerald-700' : 
-                            isUnlocked ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-200 text-slate-500'
-                        }">
-                            ${isCompleted ? '✓ Listo' : `Paso ${mod.id}`}
-                        </span>
+                        ${isCompleted 
+                            ? '<span class="text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ Listo</span>' 
+                            : `<span class="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-500'}">Paso ${mod.id}</span>`
+                        }
                     </div>
                     <div>
                         <h3 class="font-display font-bold text-xs sm:text-sm lg:text-base text-slate-800 leading-tight line-clamp-1">${mod.title}</h3>
@@ -838,29 +840,70 @@
                         <p class="text-slate-600 mt-1">Jesús nos contó la historia del Padre Misericordioso (Lucas 15) para mostrarnos qué hace Dios cuando volvemos a Él.</p>
                     </div>
 
-                    <!-- Escena Narrativa Animada -->
-                    <div class="bg-gradient-to-b from-sky-100 to-emerald-100 rounded-2xl p-4 border border-sky-200 relative h-32 overflow-hidden">
-                        <div class="text-xs font-bold text-sky-900 bg-white/80 inline-block px-3 py-1 rounded-full shadow-xs">
-                            "Cuando todavía estaba lejos, su padre lo vio, corrió a su encuentro y lo abrazó" (Lc 15, 20)
+                    <!-- Animación Narrativa de la Parábola -->
+                    <div class="bg-gradient-to-b from-sky-100 to-emerald-50 rounded-2xl p-5 border border-sky-200 relative h-44 overflow-hidden flex flex-col justify-between">
+                        <div class="z-10 bg-white/90 backdrop-blur-xs px-3.5 py-2 rounded-xl border border-sky-100 max-w-md shadow-xs">
+                            <p class="text-xs sm:text-sm font-bold text-indigo-900">
+                                "Cuando todavía estaba lejos, su padre lo vio, corrió a su encuentro y lo abrazó" (Lc 15, 20)
+                            </p>
                         </div>
-                        <div class="anim-son text-3xl sm:text-4xl" title="El hijo regresando">🚶‍♂️</div>
-                        <div class="anim-father text-3xl sm:text-4xl" title="El Padre corriendo a abrazarlo">🏃‍♂️💛</div>
-                        <div class="absolute bottom-3 right-4 text-3xl sm:text-4xl" title="La casa del Padre">🏡</div>
+                        
+                        <!-- Escena animada -->
+                        <div class="relative w-full h-16">
+                            <div class="anim-son flex flex-col items-center">
+                                <span class="text-3xl">🚶‍♂️</span>
+                                <span class="text-[10px] font-bold bg-white/80 px-1.5 rounded text-slate-700">${name}</span>
+                            </div>
+                            <div class="anim-father flex flex-col items-center">
+                                <span class="text-3xl">🏃‍♂️💛</span>
+                                <span class="text-[10px] font-bold bg-amber-100 px-1.5 rounded text-amber-900">Padre Dios</span>
+                            </div>
+                            <div class="absolute right-3 bottom-3 text-3xl">🏠</div>
+                        </div>
                     </div>
 
-                    <!-- Recurso Multimedia / Canto sugerido -->
-                    <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <span class="text-2xl">🎵</span>
-                            <div>
-                                <p class="font-bold text-sm text-amber-950">Canto y video breve recomendado</p>
-                                <p class="text-xs text-amber-800">Escucha una canción sobre el abrazo del Padre Misericordioso (se abrirá en una pestaña nueva).</p>
+                    <!-- Recurso Multimedia / Canto Oficial -->
+                    <div class="bg-gradient-to-r from-amber-50 to-orange-50/70 p-4 sm:p-5 rounded-2xl border border-amber-200 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl shadow-xs flex-shrink-0">
+                                    🎵
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">Canción Oficial de la Ruta</span>
+                                    <p class="font-display font-extrabold text-base sm:text-lg text-amber-950 mt-0.5">"Mi corazón vuelve a brillar"</p>
+                                    <p class="text-xs text-amber-800">Escúchala en YouTube y sigue la letra aquí abajo:</p>
+                                </div>
                             </div>
+                            <a href="https://youtu.be/n-oX-aKBPqg" target="_blank" rel="noopener noreferrer" 
+                               class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 flex-shrink-0">
+                                <span>▶ Escuchar en YouTube</span>
+                            </a>
                         </div>
-                        <a href="https://www.youtube.com/results?search_query=cancion+el+hijo+prodigo+padre+misericordioso+ninos+catolicos" target="_blank" rel="noopener noreferrer" 
-                           class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-xs transition flex-shrink-0">
-                            ▶ Buscar Canto / Video
-                        </a>
+
+                        <!-- Botón desplegable con la letra para cantar -->
+                        <details open class="bg-white/95 rounded-xl border border-amber-200/80 p-3.5 text-xs sm:text-sm text-slate-700">
+                            <summary class="font-bold text-amber-900 cursor-pointer select-none">
+                                📖 Letra completa para cantar juntos
+                            </summary>
+                            <div class="mt-3 space-y-2.5 leading-relaxed border-t border-amber-100 pt-2.5 text-slate-600">
+                                <p>A veces llevo piedras en mi mochila,<br>palabras que lastiman, un poco de rencor.<br>Se pierde la brújula de mi camino<br>y siento que se enfría por dentro el corazón.</p>
+                                <p>Me da un poco de miedo mirar hacia atrás,<br>pensando que tal vez te vas a enojar.<br>Pero miro hacia el horizonte, veo que Tú sales a buscarme;<br>no esperas que yo sea perfecto para volver a abrazarme.</p>
+                                <p class="font-bold text-indigo-700 bg-indigo-50/70 p-2.5 rounded-lg">
+                                    ¡Y corro hacia Ti, Jesús, mi mejor Amigo!<br>
+                                    Tu amor es mucho más grande que todo mi error.<br>
+                                    Suelto el peso, vuelvo a casa, siento el abrazo que sana;<br>
+                                    me devuelves la alegría, ¡mi corazón vuelve a brillar hoy! (Oh-oh-oh)
+                                </p>
+                                <p>No es un examen difícil ni un trámite más,<br>es contar la verdad y volver a empezar.<br>Tu perdón me limpia como agua clara,<br>me da fuerzas nuevas para caminar.</p>
+                                <p class="font-bold text-amber-900">
+                                    Ya estoy listo para la fiesta, mi corazón limpio está;<br>
+                                    en mi Primera Comunión contigo quiero celebrar.<br>
+                                    Suelto el peso, vuelvo a casa, siento el abrazo que sana...<br>
+                                    Gracias, Jesús, por tu perdón.
+                                </p>
+                            </div>
+                        </details>
                     </div>
 
                     <!-- Detector de Actitudes (Arrepentimiento verdadero) -->
@@ -1206,3 +1249,4 @@
     </script>
 </body>
 </html>
+```
