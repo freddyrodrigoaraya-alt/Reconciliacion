@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruta de Encuentro - Preparación para la Reconciliación</title>
+    <!-- Tailwind CSS para diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js para música ambiental suave y efectos de sonido interactivos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Nunito (amigable y moderna) e Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Nunito', sans-serif;
+        }
+        /* Animaciones suaves */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Animación narrativa del abrazo del Padre (Módulo 3) */
+        @keyframes walkSon {
+            0%, 15% { left: 8%; }
+            65%, 100% { left: 42%; }
+        }
+        @keyframes runFather {
+            0%, 35% { right: 12%; }
+            70%, 100% { right: 42%; }
+        }
+        .anim-son {
+            position: absolute;
+            bottom: 14px;
+            animation: walkSon 7s ease-in-out infinite;
+        }
+        .anim-father {
+            position: absolute;
+            bottom: 14px;
+            animation: runFather 7s ease-in-out infinite;
+        }
+        /* Ocultar barra de scroll en el carrusel móvil de módulos */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Estilos personalizados para scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-sky-50 via-indigo-50/40 to-amber-50/50">
+
+    <!-- Contenedor de Notificaciones Toast (Reemplaza cualquier alert()) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- PANTALLA DE BIENVENIDA / PERSONALIZACIÓN -->
+    <section id="welcome-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+        <div class="max-w-xl w-full bg-white rounded-3xl shadow-xl border border-indigo-100 p-6 sm:p-10 text-center animate-pop relative overflow-hidden">
+            <!-- Decoración superior -->
+            <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-sky-400 via-indigo-500 to-amber-400"></div>
+            
+            <!-- Avatar de Leo -->
+            <div class="w-24 h-24 mx-auto mb-5 bg-gradient-to-tr from-indigo-500 to-sky-400 rounded-full flex items-center justify-center shadow-lg animate-float border-4 border-white">
+                <svg class="w-14 h-14 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                    <line x1="9" y1="9" x2="9.01" y2="9"/>
+                    <line x1="15" y1="9" x2="15.01" y2="9"/>
+                </svg>
+            </div>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold tracking-wide uppercase mb-3">
+                Camino a tu Primera Comunión • 20-30 min
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-800 mb-3">
+                Ruta de Encuentro y Amistad
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg mb-6 leading-relaxed">
+                ¡Hola! Soy <strong class="text-indigo-600">Leo</strong>, tu guía en esta aventura. Juntos vamos a descubrir que el Sacramento de la Reconciliación no es un examen difícil, sino <strong>el abrazo más grande de Jesús</strong>.
+            </p>
+
+            <form id="start-form" class="space-y-4 text-left max-w-md mx-auto">
+                <div>
+                    <label for="child-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                        ¿Cómo te llamas? (Para personalizar tu ruta)
+                    </label>
+                    <input type="text" id="child-name" required maxlength="25" placeholder="Escribe tu nombre aquí..." 
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition text-slate-800 font-medium text-lg">
+                </div>
+                <button type="submit" 
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-700 hover:to-sky-600 text-white font-display font-bold text-lg shadow-lg shadow-indigo-500/30 transform transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Comenzar mi Ruta</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+            </form>
+
+            <p class="mt-6 text-xs text-slate-400">
+                Subsidio formativo católico • Privado y seguro: tus reflexiones quedan solo en tu dispositivo.
+            </p>
+        </div>
+    </section>
+
+    <!-- APLICACIÓN PRINCIPAL (OCULTA AL INICIO) -->
+    <div id="main-app" class="hidden flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 gap-6">
+        
+        <!-- BARRA SUPERIOR: PROGRESO Y CONTROLES -->
+        <header class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-display font-bold text-lg shadow-sm">
+                    ✝
+                </div>
+                <div>
+                    <h2 class="font-display font-extrabold text-slate-800 text-lg leading-tight">Ruta de <span id="header-user-name" class="text-indigo-600">Amigo</span></h2>
+                    <p class="text-xs text-slate-500 font-medium">Preparación para la Reconciliación</p>
+                </div>
+            </div>
+
+            <!-- Barra de Progreso y Tarjetas -->
+            <div class="flex items-center gap-4 flex-1 max-w-md">
+                <div class="flex-1">
+                    <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                        <span>Tu avance</span>
+                        <span id="progress-text">0 de 5 Tarjetas</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <!-- Botón Música Ambiental -->
+                <button id="music-toggle-btn" title="Música suave de reflexión" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+                    <span id="music-icon">🎵</span>
+                    <span class="hidden sm:inline" id="music-label">Música: Off</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ASISTENTE VIRTUAL "LEO" (BANNER INTERACTIVO) -->
+        <div class="bg-gradient-to-r from-indigo-600 to-sky-600 rounded-3xl p-4 sm:p-5 text-white shadow-md flex flex-col sm:flex-row items-center gap-4 relative overflow-hidden">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex-shrink-0 flex items-center justify-center border border-white/30">
+                <svg class="w-9 h-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                    <line x1="9" y1="9" x2="9.01" y2="9"/>
+                    <line x1="15" y1="9" x2="15.01" y2="9"/>
+                </svg>
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-2 mb-1">
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Leo • Tu Guía</span>
+                </div>
+                <p id="leo-message" class="text-sm sm:text-base font-medium leading-relaxed text-indigo-50">
+                    ¡Bienvenido! Selecciona el Módulo 1 abajo para comenzar nuestro viaje.
+                </p>
+            </div>
+            <button id="leo-tip-btn" class="px-4 py-2 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs sm:text-sm shadow-sm transition flex-shrink-0 cursor-pointer">
+                💡 Consejo de Leo
+            </button>
+        </div>
+
+        <!-- MAPA DE MÓDULOS (TARJETAS DESBLOQUEABLES: Carrusel compacto en móvil, Grid en PC) -->
+        <nav aria-label="Módulos de aprendizaje" class="flex lg:grid lg:grid-cols-5 gap-2.5 sm:gap-4 overflow-x-auto no-scrollbar pb-1 snap-x" id="modules-grid">
+            <!-- Las tarjetas de los 5 módulos se renderizan dinámicamente con JS -->
+        </nav>
+
+        <!-- ÁREA DE CONTENIDO DEL MÓDULO ACTIVO -->
+        <main id="module-workspace" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 min-h-[420px] transition-all scroll-mt-4">
+            <!-- El contenido interactivo del módulo seleccionado se inyecta aquí -->
+        </main>
+
+    </div>
+
+    <!-- BOTÓN FLOTANTE DE PREGUNTAS RÁPIDAS A LEO (Inspirado en la guía rápida) -->
+    <div id="floating-leo-container" class="hidden fixed bottom-5 right-5 z-40 flex flex-col items-end">
+        <div id="floating-leo-box" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border-2 border-indigo-500 p-4 animate-pop">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-3">
+                <span class="font-display font-extrabold text-indigo-700 text-sm flex items-center gap-1.5">
+                    <span>🧭</span> Preguntas rápidas a Leo
+                </span>
+                <button id="close-floating-leo" class="text-slate-400 hover:text-slate-600 font-bold text-sm px-2 cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-slate-500 mb-2.5">Toca una duda para responderte al instante:</p>
+            <div class="space-y-1.5 mb-3">
+                <button type="button" class="faq-btn w-full text-left text-xs font-semibold p-2.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 text-indigo-900 transition cursor-pointer" data-ans="¡Es súper normal sentir un poco de nervios o vergüenza! Recuerda que el sacerdote está ahí en nombre de Jesús para abrazarte, nunca para regañarte ni juzgarte.">
+                    😳 ¿Y si me da vergüenza contar algo?
+                </button>
+                <button type="button" class="faq-btn w-full text-left text-xs font-semibold p-2.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 text-indigo-900 transition cursor-pointer" data-ans="No te preocupes. Si te olvidas de algo sin querer, Jesús igual te perdona todo. Si luego te acuerdas, lo puedes contar en tu próxima confesión con toda paz.">
+                    🤔 ¿Qué pasa si se me olvida un pecado?
+                </button>
+                <button type="button" class="faq-btn w-full text-left text-xs font-semibold p-2.5 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 text-indigo-900 transition cursor-pointer" data-ans="¡Para nada! Confesarse no es un trámite obligatorio para la foto de la Comunión; es encontrarte con tu mejor Amigo que quiere darte fuerzas nuevas.">
+                    📋 ¿Es solo un requisito para comulgar?
+                </button>
+            </div>
+            <div id="faq-answer-box" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-slate-700 leading-relaxed"></div>
+        </div>
+        <button id="toggle-floating-leo" title="Dudas rápidas con Leo" class="w-14 h-14 rounded-full bg-gradient-to-tr from-indigo-600 to-sky-500 text-white shadow-lg shadow-indigo-500/40 flex items-center justify-center text-2xl hover:scale-105 transition cursor-pointer border-2 border-white">
+            💬
+        </button>
+    </div>
+
+    <!-- MODAL DE TARJETA DESBLOQUEADA (CELEBRACIÓN) -->
+    <div id="unlock-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl animate-pop border-4 border-amber-300">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-amber-100 text-amber-500 flex items-center justify-center text-4xl shadow-inner">
+                <span id="modal-badge-icon">🧭</span>
+            </div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full">
+                ¡Nueva Tarjeta Desbloqueada!
+            </span>
+            <h3 id="modal-badge-title" class="text-2xl font-display font-extrabold text-slate-800 mt-3 mb-2">
+                Brújula de la Amistad
+            </h3>
+            <p id="modal-badge-quote" class="text-slate-600 italic mb-6 text-sm sm:text-base">
+                "Soy amigo de Jesús y mis decisiones construyen amor."
+            </p>
+            <button id="close-modal-btn" class="w-full py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-base shadow-md transition cursor-pointer">
+                ¡Continuar mi Ruta!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // 1. ESTADO GLOBAL DE LA APLICACIÓN Y DATOS PASTORALES
+        // ============================================================================
+        const appState = {
+            userName: '',
+            unlockedLevel: 1, // Nivel máximo desbloqueado (1 a 5)
+            completedModules: [], // IDs de módulos completados
+            currentModule: 1, // Módulo actualmente visible
+            musicPlaying: false,
+            // Respuestas o selecciones temporales del niño
+            examChecks: {},
+            chosenPurpose: 'Pedir perdón con sinceridad a alguien de mi familia si me enojé.',
+            game1Answers: {},
+            mythsSolved: {},
+            game3Solved: false,
+            simStep: 1
+        };
+
+        // Consejos aleatorios de Leo para animar al niño
+        const leoTips = [
+            "¿Sabías que el sacerdote nunca puede contar lo que escucha en confesión? Se llama 'Sigilo Sacramental' y es un secreto sagrado.",
+            "Confesarse no es ir a que te reten; es como ir al médico del alma para que Jesús te cure y te dé fuerzas.",
+            "Si te pones nervioso y se te olvida algo en la confesión, ¡no pasa nada! Dile al sacerdote: 'Padre, estoy un poco nervioso, ¿me ayuda?'",
+            "El pecado no es solo romper una regla; es cuando elegimos el egoísmo y enfriamos nuestra amistad con Dios y los demás.",
+            "Antes de confesarte, pídele al Espíritu Santo que ilumine tu corazón como una linterna suave."
+        ];
+
+        // Definición estructurada de los 5 Módulos Catequísticos
+        const modulesData = [
+            {
+                id: 1,
+                title: "La Brújula del Corazón",
+                subtitle: "Amor, Libertad y Amistad",
+                icon: "🧭",
+                badgeName: "Brújula de la Amistad",
+                badgeQuote: "Soy amigo de Jesús y mis decisiones construyen amor.",
+                color: "sky"
+            },
+            {
+                id: 2,
+                title: "El Espejo de la Vida",
+                subtitle: "Examen de Conciencia",
+                icon: "🔦",
+                badgeName: "Linterna de la Verdad",
+                badgeQuote: "Mirar mi corazón con honestidad es el primer paso para crecer.",
+                color: "indigo"
+            },
+            {
+                id: 3,
+                title: "El Abrazo que Sana",
+                subtitle: "Misericordia y Perdón",
+                icon: "🫂",
+                badgeName: "Escudo de la Misericordia",
+                badgeQuote: "El amor de Dios siempre es más grande que mis errores.",
+                color: "amber"
+            },
+            {
+                id: 4,
+                title: "El Mapa del Encuentro",
+                subtitle: "Los 5 Pasos Prácticos",
+                icon: "🗝️",
+                badgeName: "Llave del Encuentro",
+                badgeQuote: "Sé cómo acercarme con confianza al abrazo de Jesús.",
+                color: "emerald"
+            },
+            {
+                id: 5,
+                title: "La Fiesta del Perdón",
+                subtitle: "Compromiso y Vida Nueva",
+                icon: "⭐",
+                badgeName: "Estrella de la Vida Nueva",
+                badgeQuote: "¡Estoy listo para recibir a Jesús en mi Primera Comunión!",
+                color: "purple"
+            }
+        ];
+
+        // ============================================================================
+        // 2. SISTEMA DE AUDIO (TONE.JS - SIN URLS EXTERNAS)
+        // ============================================================================
+        let synth = null;
+        let musicLoop = null;
+
+        // Reproduce un sonido agradable al completar acciones o desbloquear tarjetas
+        function playSuccessSound() {
+            try {
+                if (typeof Tone === 'undefined') return;
+                const chime = new Tone.PolySynth(Tone.Synth).toDestination();
+                chime.volume.value = -10;
+                const now = Tone.now();
+                chime.triggerAttackRelease("C5", "16n", now);
+                chime.triggerAttackRelease("E5", "16n", now + 0.1);
+                chime.triggerAttackRelease("G5", "8n", now + 0.2);
+                chime.triggerAttackRelease("C6", "4n", now + 0.35);
+            } catch (e) {
+                // Ignorar si el navegador bloquea audio sin interacción previa
+            }
+        }
+
+        // Alterna una melodía ambiental suave para acompañar el examen de conciencia
+        async function toggleAmbientMusic() {
+            const btnLabel = document.getElementById('music-label');
+            const btnIcon = document.getElementById('music-icon');
+            
+            try {
+                await Tone.start();
+                if (!appState.musicPlaying) {
+                    if (!synth) {
+                        synth = new Tone.PolySynth(Tone.Synth, {
+                            oscillator: { type: "sine" },
+                            envelope: { attack: 0.8, decay: 0.5, sustain: 0.4, release: 2 }
+                        }).toDestination();
+                        synth.volume.value = -16;
+
+                        const chords = [
+                            ["C4", "E4", "G4"],
+                            ["A3", "C4", "E4"],
+                            ["F3", "A3", "C4"],
+                            ["G3", "B3", "D4"]
+                        ];
+                        let step = 0;
+                        musicLoop = new Tone.Loop(time => {
+                            synth.triggerAttackRelease(chords[step % chords.length], "2n", time);
+                            step++;
+                        }, "2n");
+                    }
+                    Tone.Transport.start();
+                    musicLoop.start(0);
+                    appState.musicPlaying = true;
+                    btnLabel.textContent = "Música: On";
+                    btnIcon.textContent = "🎶";
+                    showToast("Música suave activada para acompañarte.", "info");
+                } else {
+                    musicLoop.stop();
+                    Tone.Transport.stop();
+                    appState.musicPlaying = false;
+                    btnLabel.textContent = "Música: Off";
+                    btnIcon.textContent = "🎵";
+                }
+            } catch (e) {
+                showToast("No se pudo iniciar el audio en este navegador.", "warning");
+            }
+        }
+
+        // ============================================================================
+        // 3. UTILIDADES DE INTERFAZ (NOTIFICACIONES Y MODALES)
+        // ============================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                info: 'bg-indigo-600 text-white',
+                warning: 'bg-amber-500 text-white'
+            };
+
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg text-sm font-bold flex items-center gap-2 animate-pop pointer-events-auto max-w-xs`;
+            toast.innerHTML = `<span>${type === 'success' ? '✨' : '💬'}</span><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function updateLeoMessage(text) {
+            const leoEl = document.getElementById('leo-message');
+            leoEl.style.opacity = '0.4';
+            setTimeout(() => {
+                leoEl.innerHTML = text;
+                leoEl.style.opacity = '1';
+                leoEl.style.transition = 'opacity 0.3s ease';
+            }, 150);
+        }
+
+        // Desbloquea un módulo y muestra la celebración
+        function completeModule(moduleId) {
+            if (!appState.completedModules.includes(moduleId)) {
+                appState.completedModules.push(moduleId);
+                playSuccessSound();
+
+                const mod = modulesData.find(m => m.id === moduleId);
+                if (moduleId < 5 && appState.unlockedLevel === moduleId) {
+                    appState.unlockedLevel = moduleId + 1;
+                }
+
+                // Mostrar modal de tarjeta desbloqueada
+                document.getElementById('modal-badge-icon').textContent = mod.icon;
+                document.getElementById('modal-badge-title').textContent = mod.badgeName;
+                document.getElementById('modal-badge-quote').textContent = `"${mod.badgeQuote}"`;
+                
+                const modal = document.getElementById('unlock-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                renderModulesNav();
+                updateProgressHeader();
+            } else {
+                // Si ya estaba completado, simplemente avanzar al siguiente
+                if (moduleId < 5) {
+                    selectModule(moduleId + 1);
+                }
+            }
+        }
+
+        function updateProgressHeader() {
+            const count = appState.completedModules.length;
+            const pct = (count / 5) * 100;
+            document.getElementById('progress-text').textContent = `${count} de 5 Tarjetas`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        // ============================================================================
+        // 4. RENDERIZADO DE LA NAVEGACIÓN DE MÓDULOS
+        // ============================================================================
+        function renderModulesNav() {
+            const grid = document.getElementById('modules-grid');
+            grid.innerHTML = '';
+
+            modulesData.forEach(mod => {
+                const isUnlocked = mod.id <= appState.unlockedLevel;
+                const isCompleted = appState.completedModules.includes(mod.id);
+                const isCurrent = mod.id === appState.currentModule;
+
+                const card = document.createElement('button');
+                card.disabled = !isUnlocked;
+                card.id = `nav-card-${mod.id}`;
+                card.onclick = () => selectModule(mod.id, true);
+
+                let baseClasses = "flex-shrink-0 w-[165px] sm:w-[190px] lg:w-auto snap-start text-left p-3 sm:p-4 rounded-2xl border-2 transition-all flex flex-col justify-between relative ";
+                if (!isUnlocked) {
+                    baseClasses += "bg-slate-100/80 border-slate-200 opacity-65 cursor-not-allowed";
+                } else if (isCurrent) {
+                    baseClasses += "bg-white border-indigo-500 shadow-md ring-2 ring-indigo-500/15 cursor-pointer";
+                } else if (isCompleted) {
+                    baseClasses += "bg-emerald-50/50 border-emerald-200 hover:border-emerald-400 cursor-pointer";
+                } else {
+                    baseClasses += "bg-white border-slate-200 hover:border-indigo-300 cursor-pointer";
+                }
+
+                card.className = baseClasses;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xl sm:text-2xl">${isUnlocked ? mod.icon : '🔒'}</span>
+                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
+                            isCompleted ? 'bg-emerald-100 text-emerald-700' : 
+                            isUnlocked ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-200 text-slate-500'
+                        }">
+                            ${isCompleted ? '✓ Listo' : `Paso ${mod.id}`}
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-xs sm:text-sm lg:text-base text-slate-800 leading-tight line-clamp-1">${mod.title}</h3>
+                        <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 line-clamp-1">${mod.subtitle}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ============================================================================
+        // 5. RENDERIZADO DEL CONTENIDO INTERACTIVO DE CADA MÓDULO
+        // ============================================================================
+        function selectModule(id, autoScroll = false) {
+            appState.currentModule = id;
+            renderModulesNav();
+
+            // Centrar la tarjeta activa en el carrusel horizontal móvil
+            const activeCard = document.getElementById(`nav-card-${id}`);
+            if (activeCard) {
+                activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+
+            const workspace = document.getElementById('module-workspace');
+            workspace.classList.remove('animate-pop');
+            void workspace.offsetWidth; // Reiniciar animación
+            workspace.classList.add('animate-pop');
+
+            const name = appState.userName;
+
+            if (id === 1) {
+                updateLeoMessage(`¡Comenzamos, <strong>${name}</strong>! Descubre cómo funciona la brújula de tu corazón y pon a prueba tu criterio.`);
+                workspace.innerHTML = renderModule1HTML(name);
+                attachModule1Events();
+            } else if (id === 2) {
+                updateLeoMessage(`¡Excelente, <strong>${name}</strong>! Ahora miremos hacia adentro con calma. Recuerda que nadie más verá lo que marques aquí.`);
+                workspace.innerHTML = renderModule2HTML(name);
+                attachModule2Events();
+            } else if (id === 3) {
+                updateLeoMessage(`Dios nunca se cansa de perdonar, <strong>${name}</strong>. Mira lo que hace el Padre cuando volvemos a Él.`);
+                workspace.innerHTML = renderModule3HTML(name);
+                attachModule3Events();
+            } else if (id === 4) {
+                updateLeoMessage(`¿Nervios antes de confesarte, <strong>${name}</strong>? Practiquemos juntos los 5 pasos para que vayas súper seguro.`);
+                workspace.innerHTML = renderModule4HTML(name);
+                attachModule4Events();
+            } else if (id === 5) {
+                updateLeoMessage(`¡Llegaste a la meta, <strong>${name}</strong>! Prepara tu compromiso de vida nueva y descarga tu recuerdo de preparación.`);
+                workspace.innerHTML = renderModule5HTML(name);
+                attachModule5Events();
+            }
+
+            // En celular o al cambiar de módulo, llevar suavemente la vista al inicio del contenido
+            if (autoScroll) {
+                workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // --- MÓDULO 1: LA BRÚJULA DEL CORAZÓN ---
+        function renderModule1HTML(name) {
+            return `
+                <div class="space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 bg-sky-50 px-3 py-1 rounded-full">Módulo 1 • Paso a paso</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-800 mt-2">La Brújula del Corazón</h2>
+                        <p class="text-slate-600 mt-1">Dios nos creó libres para amar. El pecado no es solo "romper una regla", sino lastimar nuestra amistad con Jesús y los demás.</p>
+                    </div>
+
+                    <!-- Lectura Bíblica -->
+                    <div class="bg-amber-50/80 border-l-4 border-amber-400 p-4 sm:p-5 rounded-2xl">
+                        <div class="flex items-center gap-2 text-amber-800 font-bold text-sm mb-1">
+                            <span>📖</span><span>Palabra de Jesús (Juan 15, 14-15)</span>
+                        </div>
+                        <p class="text-slate-700 italic text-sm sm:text-base leading-relaxed">
+                            "Ustedes son mis amigos si hacen lo que yo les mando. Ya no los llamo siervos, porque el siervo no sabe lo que hace su señor; a ustedes los llamo <strong>amigos</strong>, porque todo lo que oí de mi Padre se lo he dado a conocer."
+                        </p>
+                    </div>
+
+                    <!-- Mini-Juego 1: Clasificador de Acciones -->
+                    <div class="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200/80">
+                        <h3 class="font-display font-bold text-lg text-slate-800 mb-1">🎮 Actividad 1: ¿Brújula o Desvío?</h3>
+                        <p class="text-sm text-slate-600 mb-4">Lee cada situación cotidiana y decide si <strong>Acerca a Jesús (Amor)</strong> o <strong>Enfría la Amistad (Egoísmo)</strong>:</p>
+                        
+                        <div class="space-y-3" id="game1-list">
+                            ${[
+                                { id: 'q1', text: "Excluir a un compañero nuevo en el recreo para que no juegue.", correct: 'desvio', feedback: "¡Exacto! Dejar fuera a alguien lastima la amistad que Jesús nos pide vivir." },
+                                { id: 'q2', text: "Ayudar a poner la mesa o recoger mis cosas sin que me lo pidan.", correct: 'brujula', feedback: "¡Muy bien! Los pequeños gestos de servicio alegran el corazón de Dios." },
+                                { id: 'q3', text: "Decir una mentira para echarle la culpa a mi hermano.", correct: 'desvio', feedback: "Así es. La mentira rompe la confianza y nos aleja de la verdad." }
+                            ].map(item => `
+                                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+                                    <p class="font-medium text-slate-800 text-sm sm:text-base mb-3">${item.text}</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button type="button" data-q="${item.id}" data-choice="brujula" class="g1-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer">
+                                            🧭 Acerca a Jesús
+                                        </button>
+                                        <button type="button" data-q="${item.id}" data-choice="desvio" class="g1-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition cursor-pointer">
+                                            🧊 Enfría la Amistad
+                                        </button>
+                                    </div>
+                                    <p id="fb-${item.id}" class="hidden mt-2.5 text-xs sm:text-sm font-semibold text-indigo-700 bg-indigo-50 p-2.5 rounded-lg"></p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Pensamiento Crítico: Mitos vs Verdad -->
+                    <div class="bg-sky-50/70 rounded-2xl p-4 sm:p-6 border border-sky-200/80">
+                        <h3 class="font-display font-bold text-lg text-slate-800 mb-1">🧠 Actividad 2: Mitos vs. Verdad sobre Dios</h3>
+                        <p class="text-sm text-slate-600 mb-4">A veces escuchamos ideas equivocadas sobre el perdón. Toca <strong>Verdadero</strong> o <strong>Falso</strong>:</p>
+                        <div class="space-y-3">
+                            ${[
+                                { id: 'm1', text: "1. Dios espera que seamos perfectos y nunca nos equivoquemos para querernos.", ans: false, exp: "¡Falso! Dios nos ama tal como somos y siempre está listo para ayudarnos a levantarnos." },
+                                { id: 'm2', text: "2. Confesarse es solo un trámite obligatorio para poder hacer la Primera Comunión.", ans: false, exp: "¡Falso! No es un trámite: es encontrarte con tu mejor Amigo para recibir su abrazo y su paz." },
+                                { id: 'm3', text: "3. Reconocer nuestros errores con sinceridad nos hace más libres y felices.", ans: true, exp: "¡Verdadero! Esconder lo que nos pesa nos entristece; decir la verdad nos libera." }
+                            ].map(m => `
+                                <div class="bg-white p-4 rounded-xl border border-sky-100 shadow-xs">
+                                    <p class="font-medium text-slate-800 text-sm sm:text-base mb-2.5">${m.text}</p>
+                                    <div class="flex gap-2">
+                                        <button type="button" data-m="${m.id}" data-val="true" class="myth-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700 transition cursor-pointer">Verdadero</button>
+                                        <button type="button" data-m="${m.id}" data-val="false" class="myth-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700 transition cursor-pointer">Falso</button>
+                                    </div>
+                                    <p id="mfb-${m.id}" class="hidden mt-2 text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 p-2.5 rounded-lg"></p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Oración breve -->
+                    <div class="bg-indigo-50/60 p-4 rounded-2xl border border-indigo-100 text-center">
+                        <p class="text-xs font-bold uppercase text-indigo-500 mb-1">🙏 Oración de ${name}</p>
+                        <p class="text-sm sm:text-base text-slate-700 font-medium italic">
+                            "Jesús, gracias por llamarme tu amigo. Ayúdame a escuchar la brújula de mi corazón para elegir siempre el amor. Amén."
+                        </p>
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button id="complete-m1-btn" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold shadow-md transition flex items-center gap-2 cursor-pointer">
+                            <span>Completar Módulo 1</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachModule1Events() {
+            const answersMap = {
+                q1: { correct: 'desvio', feedback: "¡Exacto! Dejar fuera a alguien lastima la amistad que Jesús nos pide vivir." },
+                q2: { correct: 'brujula', feedback: "¡Muy bien! Los pequeños gestos de servicio alegran el corazón de Dios." },
+                q3: { correct: 'desvio', feedback: "Así es. La mentira rompe la confianza y nos aleja de la verdad." }
+            };
+
+            document.querySelectorAll('.g1-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const q = btn.dataset.q;
+                    const choice = btn.dataset.choice;
+                    const fb = document.getElementById(`fb-${q}`);
+                    fb.classList.remove('hidden');
+
+                    if (choice === answersMap[q].correct) {
+                        appState.game1Answers[q] = true;
+                        fb.textContent = "✅ " + answersMap[q].feedback;
+                        fb.className = "mt-2.5 text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 p-2.5 rounded-lg";
+                    } else {
+                        fb.textContent = "🤔 Piénsalo de nuevo: ¿esta acción hace crecer el amor o lo enfría?";
+                        fb.className = "mt-2.5 text-xs sm:text-sm font-semibold text-amber-700 bg-amber-50 p-2.5 rounded-lg";
+                    }
+                });
+            });
+
+            const mythsMap = {
+                m1: { ans: false, exp: "¡Falso! Dios nos ama tal como somos y siempre está listo para ayudarnos a levantarnos." },
+                m2: { ans: false, exp: "¡Falso! No es un trámite: es encontrarte con tu mejor Amigo para recibir su abrazo y su paz." },
+                m3: { ans: true, exp: "¡Verdadero! Esconder lo que nos pesa nos entristece; decir la verdad nos libera." }
+            };
+
+            document.querySelectorAll('.myth-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const m = btn.dataset.m;
+                    const val = btn.dataset.val === 'true';
+                    const fb = document.getElementById(`mfb-${m}`);
+                    fb.classList.remove('hidden');
+
+                    if (val === mythsMap[m].ans) {
+                        appState.mythsSolved[m] = true;
+                        fb.textContent = "💡 " + mythsMap[m].exp;
+                        fb.className = "mt-2 text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 p-2.5 rounded-lg";
+                    } else {
+                        fb.textContent = "👀 Vuelve a leerlo con calma desde el corazón de Jesús e intenta otra vez.";
+                        fb.className = "mt-2 text-xs sm:text-sm font-semibold text-amber-700 bg-amber-50 p-2.5 rounded-lg";
+                    }
+                });
+            });
+
+            document.getElementById('complete-m1-btn').addEventListener('click', () => {
+                const g1Count = Object.keys(appState.game1Answers).length;
+                const mythCount = Object.keys(appState.mythsSolved).length;
+                if (g1Count < 3 || mythCount < 3) {
+                    showToast("Responde todas las situaciones y preguntas antes de continuar.", "warning");
+                    return;
+                }
+                completeModule(1);
+            });
+        }
+
+        // --- MÓDULO 2: EL ESPEJO DE LA VIDA (EXAMEN DE CONCIENCIA) ---
+        function renderModule2HTML(name) {
+            const categories = [
+                {
+                    title: "1. Con Dios",
+                    icon: "✨",
+                    items: [
+                        "Me olvido de hablar con Jesús o darle gracias durante el día.",
+                        "Me distraigo o juego sin respeto durante la Misa o la catequesis.",
+                        "He dicho malas palabras usando el nombre de Dios o de la Virgen."
+                    ]
+                },
+                {
+                    title: "2. Con mi Familia",
+                    icon: "🏠",
+                    items: [
+                        "Contesto de mala manera o desobedezco a mis papás o abuelos.",
+                        "Peleo, insulto o soy egoísta con mis hermanos o primos.",
+                        "Digo mentiras para evitar un regaño o salir del paso."
+                    ]
+                },
+                {
+                    title: "3. Con mis Amigos y Compañeros",
+                    icon: "🤝",
+                    items: [
+                        "Me burlo, pongo apodos o excluyo a algún compañero.",
+                        "Guardo rencor y me cuesta perdonar cuando alguien me molesta.",
+                        "Hago trampa en los juegos, exámenes o tareas."
+                    ]
+                },
+                {
+                    title: "4. Conmigo mismo y la Creación",
+                    icon: "🌱",
+                    items: [
+                        "Paso demasiado tiempo en pantallas/juegos descuidando mis deberes.",
+                        "Veo videos o contenidos que sé que no le agradan a Jesús.",
+                        "Desperdicio comida, agua o trato mal los animales y plantas."
+                    ]
+                }
+            ];
+
+            return `
+                <div class="space-y-6">
+                    <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Módulo 2 • Privado</span>
+                            <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-800 mt-2">El Espejo de la Vida</h2>
+                            <p class="text-slate-600 mt-1">Hacer examen de conciencia es mirarnos con la luz suave de Jesús para descubrir qué queremos sanar.</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonio cercano -->
+                    <div class="bg-sky-50/80 p-4 rounded-2xl border border-sky-100 flex items-start gap-3">
+                        <span class="text-2xl">👧</span>
+                        <div class="text-sm text-slate-700">
+                            <p class="font-bold text-sky-900 mb-0.5">Testimonio de Camila (11 años):</p>
+                            <p class="italic">"Antes pensaba que revisar mis pecados era para sentirme culpable. Pero mi catequista me explicó que es como limpiarse el barro después de jugar fútbol: no es para castigarte, sino para estar limpio y feliz."</p>
+                        </div>
+                    </div>
+
+                    <!-- Checklist Interactivo Privado -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-lg text-slate-800">🔦 Marca en silencio lo que quieras entregarle a Jesús:</h3>
+                            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">🔒 100% Privado</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${categories.map((cat, cIdx) => `
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                                    <h4 class="font-display font-bold text-indigo-800 mb-2.5 flex items-center gap-1.5">
+                                        <span>${cat.icon}</span><span>${cat.title}</span>
+                                    </h4>
+                                    <div class="space-y-2">
+                                        ${cat.items.map((item, iIdx) => {
+                                            const key = `c${cIdx}_i${iIdx}`;
+                                            const checked = appState.examChecks[key] ? 'checked' : '';
+                                            return `
+                                                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200/70 hover:border-indigo-300 cursor-pointer transition">
+                                                    <input type="checkbox" data-key="${key}" class="exam-check mt-1 w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500" ${checked}>
+                                                    <span class="text-xs sm:text-sm text-slate-700 leading-snug">${item}</span>
+                                                </label>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button type="button" onclick="selectModule(1, true)" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
+                            ← Anterior
+                        </button>
+                        <button id="complete-m2-btn" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold shadow-md transition flex items-center gap-2 cursor-pointer">
+                            <span>Ya revisé mi corazón</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachModule2Events() {
+            document.querySelectorAll('.exam-check').forEach(chk => {
+                chk.addEventListener('change', (e) => {
+                    const key = e.target.dataset.key;
+                    if (e.target.checked) {
+                        appState.examChecks[key] = true;
+                    } else {
+                        delete appState.examChecks[key];
+                    }
+                });
+            });
+
+            document.getElementById('complete-m2-btn').addEventListener('click', () => {
+                completeModule(2);
+            });
+        }
+
+        // --- MÓDULO 3: EL ABRAZO QUE SANA (MISERICORDIA Y ARREPENTIMIENTO) ---
+        function renderModule3HTML(name) {
+            return `
+                <div class="space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Módulo 3 • Misericordia</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-800 mt-2">El Abrazo que Sana</h2>
+                        <p class="text-slate-600 mt-1">Jesús nos contó la historia del Padre Misericordioso (Lucas 15) para mostrarnos qué hace Dios cuando volvemos a Él.</p>
+                    </div>
+
+                    <!-- Escena Narrativa Animada -->
+                    <div class="bg-gradient-to-b from-sky-100 to-emerald-100 rounded-2xl p-4 border border-sky-200 relative h-32 overflow-hidden">
+                        <div class="text-xs font-bold text-sky-900 bg-white/80 inline-block px-3 py-1 rounded-full shadow-xs">
+                            "Cuando todavía estaba lejos, su padre lo vio, corrió a su encuentro y lo abrazó" (Lc 15, 20)
+                        </div>
+                        <div class="anim-son text-3xl sm:text-4xl" title="El hijo regresando">🚶‍♂️</div>
+                        <div class="anim-father text-3xl sm:text-4xl" title="El Padre corriendo a abrazarlo">🏃‍♂️💛</div>
+                        <div class="absolute bottom-3 right-4 text-3xl sm:text-4xl" title="La casa del Padre">🏡</div>
+                    </div>
+
+                    <!-- Recurso Multimedia / Canto sugerido -->
+                    <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">🎵</span>
+                            <div>
+                                <p class="font-bold text-sm text-amber-950">Canto y video breve recomendado</p>
+                                <p class="text-xs text-amber-800">Escucha una canción sobre el abrazo del Padre Misericordioso (se abrirá en una pestaña nueva).</p>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/results?search_query=cancion+el+hijo+prodigo+padre+misericordioso+ninos+catolicos" target="_blank" rel="noopener noreferrer" 
+                           class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-xs transition flex-shrink-0">
+                            ▶ Buscar Canto / Video
+                        </a>
+                    </div>
+
+                    <!-- Detector de Actitudes (Arrepentimiento verdadero) -->
+                    <div class="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-200/80">
+                        <h3 class="font-display font-bold text-lg text-slate-800 mb-1">🎯 Detector de Actitudes</h3>
+                        <p class="text-sm text-slate-600 mb-3">Imagina que rompiste sin querer algo importante de tu amigo. ¿Cuál de estas actitudes muestra verdadero arrepentimiento?</p>
+                        
+                        <div class="space-y-2.5" id="game3-options">
+                            <button type="button" data-ok="false" class="g3-opt w-full text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 text-sm font-medium text-slate-700 transition cursor-pointer">
+                                A) Esconderlo rápido para que nadie sepa que fui yo.
+                            </button>
+                            <button type="button" data-ok="false" class="g3-opt w-full text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 text-sm font-medium text-slate-700 transition cursor-pointer">
+                                B) Decir "no importa, igual estaba viejo" y echarle la culpa a otro.
+                            </button>
+                            <button type="button" data-ok="true" class="g3-opt w-full text-left p-3.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 text-sm font-medium text-slate-700 transition cursor-pointer">
+                                C) Contarle la verdad con humildad, pedirle perdón y ofrecer ayuda para arreglarlo.
+                            </button>
+                        </div>
+                        <p id="g3-feedback" class="hidden mt-3 text-sm font-semibold p-3 rounded-xl"></p>
+                    </div>
+
+                    <!-- Acto de Contrición Cercano -->
+                    <div class="bg-indigo-50/60 p-4 rounded-2xl border border-indigo-100">
+                        <p class="text-xs font-bold uppercase text-indigo-600 mb-1">🙏 Oración de Arrepentimiento (Acto de Contrición)</p>
+                        <p class="text-sm sm:text-base text-slate-700 italic leading-relaxed">
+                            "Señor Jesús, me duele haberte fallado y haber lastimado a los demás con mis actos. Sé que Tú siempre me amas y me esperas con los brazos abiertos. Con tu ayuda, quiero cambiar y ser mejor cada día. Amén."
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button type="button" onclick="selectModule(2, true)" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
+                            ← Anterior
+                        </button>
+                        <button id="complete-m3-btn" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold shadow-md transition flex items-center gap-2 cursor-pointer">
+                            <span>Completar Módulo 3</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachModule3Events() {
+            document.querySelectorAll('.g3-opt').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const isOk = btn.dataset.ok === 'true';
+                    const fb = document.getElementById('g3-feedback');
+                    fb.classList.remove('hidden');
+
+                    if (isOk) {
+                        appState.game3Solved = true;
+                        fb.textContent = "🌟 ¡Exacto! Arrepentirse de verdad es reconocer lo que hicimos con sinceridad y querer reparar el amor.";
+                        fb.className = "mt-3 text-sm font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 p-3 rounded-xl";
+                    } else {
+                        fb.textContent = "🤔 Esa actitud busca escapar, pero no sana la amistad. Prueba otra opción.";
+                        fb.className = "mt-3 text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 p-3 rounded-xl";
+                    }
+                });
+            });
+
+            document.getElementById('complete-m3-btn').addEventListener('click', () => {
+                if (!appState.game3Solved) {
+                    showToast("Elige primero la actitud de verdadero arrepentimiento.", "warning");
+                    return;
+                }
+                completeModule(3);
+            });
+        }
+
+        // --- MÓDULO 4: EL MAPA DEL ENCUENTRO (LOS 5 PASOS PRÁCTICOS) ---
+        function renderModule4HTML(name) {
+            const steps = [
+                {
+                    num: 1,
+                    title: "El Saludo de Paz",
+                    icon: "👋",
+                    who: "Tú y el Sacerdote",
+                    text: "Te acercas con tranquilidad, te sientas o arrodillas, y haces la señal de la cruz: «En el nombre del Padre, del Hijo y del Espíritu Santo. Amén». El sacerdote te dará la bienvenida con alegría."
+                },
+                {
+                    num: 2,
+                    title: "Contar los Pecados",
+                    icon: "💬",
+                    who: "Tú hablas con sencillez",
+                    text: "Dices: «Padre, es mi primera confesión» (o el tiempo desde la última) y cuentas con sinceridad las cosas en las que fallaste. Si te pones nervioso, dile: «Padre, ¿me ayuda por favor?»."
+                },
+                {
+                    num: 3,
+                    title: "Escuchar el Consejo",
+                    icon: "👂",
+                    who: "El Sacerdote te anima",
+                    text: "El sacerdote, en nombre de Jesús, te dará un consejo corto y amable para ayudarte a crecer en tu amistad con Dios y tu familia."
+                },
+                {
+                    num: 4,
+                    title: "Penitencia y Oración",
+                    icon: "🙏",
+                    who: "Tu respuesta de amor",
+                    text: "El sacerdote te propondrá una pequeña oración o buena acción (penitencia) y te pedirá rezar el Acto de Contrición («Señor Jesús, me duele haberte fallado...»)."
+                },
+                {
+                    num: 5,
+                    title: "¡La Absolución!",
+                    icon: "✝️",
+                    who: "Jesús te perdona",
+                    text: "El sacerdote extiende sus manos sobre ti y dice: «Yo te absuelvo de tus pecados en el nombre del Padre, y del Hijo, y del Espíritu Santo». Tú respondes con alegría: «¡Amén!»."
+                }
+            ];
+
+            const current = steps.find(s => s.num === appState.simStep) || steps[0];
+
+            return `
+                <div class="space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Módulo 4 • Práctica</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-800 mt-2">El Mapa del Encuentro</h2>
+                        <p class="text-slate-600 mt-1">Practica los <strong>5 pasos de la confesión</strong> tocando cada número para que vayas sin miedo.</p>
+                    </div>
+
+                    <!-- Selector de pasos del simulador -->
+                    <div class="flex items-center justify-between gap-2 bg-slate-100 p-2 rounded-2xl">
+                        ${steps.map(s => `
+                            <button type="button" data-step="${s.num}" class="sim-step-btn flex-1 py-2.5 px-2 rounded-xl font-display font-extrabold text-xs sm:text-sm transition cursor-pointer ${
+                                s.num === appState.simStep 
+                                ? 'bg-indigo-600 text-white shadow-sm' 
+                                : 'bg-white/70 text-slate-600 hover:bg-white'
+                            }">
+                                Paso ${s.num}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Tarjeta del paso seleccionado -->
+                    <div class="bg-gradient-to-br from-emerald-50/80 to-sky-50/80 border-2 border-emerald-200 rounded-3xl p-5 sm:p-7 animate-pop">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-12 h-12 rounded-2xl bg-white shadow-xs flex items-center justify-center text-2xl">${current.icon}</span>
+                            <div>
+                                <span class="text-xs font-bold uppercase text-emerald-700">${current.who}</span>
+                                <h3 class="text-xl sm:text-2xl font-display font-extrabold text-slate-800">${current.num}. ${current.title}</h3>
+                            </div>
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed bg-white/90 p-4 rounded-2xl border border-emerald-100">
+                            ${current.text}
+                        </p>
+                        <div class="flex justify-between items-center mt-4">
+                            <button type="button" id="sim-prev" ${appState.simStep === 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-white text-slate-700 font-bold text-xs sm:text-sm border border-slate-200 disabled:opacity-40 cursor-pointer">
+                                ← Paso anterior
+                            </button>
+                            <span class="text-xs font-bold text-slate-500">Paso ${appState.simStep} de 5</span>
+                            <button type="button" id="sim-next" ${appState.simStep === 5 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm disabled:opacity-40 cursor-pointer">
+                                Siguiente paso →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button type="button" onclick="selectModule(3, true)" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
+                            ← Anterior
+                        </button>
+                        <button id="complete-m4-btn" class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold shadow-md transition flex items-center gap-2 cursor-pointer">
+                            <span>¡Ya me sé los 5 pasos!</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachModule4Events() {
+            document.querySelectorAll('.sim-step-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    appState.simStep = parseInt(btn.dataset.step, 10);
+                    selectModule(4, false);
+                });
+            });
+
+            const prevBtn = document.getElementById('sim-prev');
+            const nextBtn = document.getElementById('sim-next');
+            if (prevBtn) prevBtn.addEventListener('click', () => { if (appState.simStep > 1) { appState.simStep--; selectModule(4, false); } });
+            if (nextBtn) nextBtn.addEventListener('click', () => { if (appState.simStep < 5) { appState.simStep++; selectModule(4, false); } });
+
+            document.getElementById('complete-m4-btn').addEventListener('click', () => {
+                completeModule(4);
+            });
+        }
+
+        // --- MÓDULO 5: LA FIESTA DEL PERDÓN (COMPROMISO Y CONSTANCIA) ---
+        function renderModule5HTML(name) {
+            const purposes = [
+                "Pedir perdón con sinceridad a alguien de mi familia si me enojé.",
+                "Hacer una buena acción en secreto en mi casa o en el colegio.",
+                "Dedicar 5 minutos antes de dormir para darle gracias a Jesús.",
+                "Incluir y tratar con cariño a algún compañero que esté solo."
+            ];
+
+            return `
+                <div class="space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600 bg-purple-50 px-3 py-1 rounded-full">Módulo 5 • Vida Nueva</span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-800 mt-2">La Fiesta del Perdón</h2>
+                        <p class="text-slate-600 mt-1">Después de recibir el abrazo de Jesús, salimos con el corazón liviano y lleno de alegría para nuestra Primera Comunión.</p>
+                    </div>
+
+                    <!-- Selección de compromiso concreto -->
+                    <div class="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-200/80">
+                        <h3 class="font-display font-bold text-lg text-slate-800 mb-2">🌱 Elige tu compromiso de amor para esta semana:</h3>
+                        <div class="space-y-2">
+                            ${purposes.map(p => `
+                                <label class="flex items-center gap-3 p-3 rounded-xl bg-white border ${appState.chosenPurpose === p ? 'border-indigo-500 ring-2 ring-indigo-500/15' : 'border-slate-200'} cursor-pointer transition">
+                                    <input type="radio" name="purpose-radio" value="${p}" ${appState.chosenPurpose === p ? 'checked' : ''} class="purpose-radio w-4 h-4 text-indigo-600">
+                                    <span class="text-xs sm:text-sm font-medium text-slate-700">${p}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Diploma / Constancia Personalizada -->
+                    <div class="bg-gradient-to-br from-indigo-600 via-sky-600 to-emerald-500 p-1 rounded-3xl shadow-lg">
+                        <div class="bg-white rounded-[22px] p-5 sm:p-7 text-center">
+                            <div class="text-4xl mb-2">🏆✨</div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600">Constancia de Preparación</span>
+                            <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-slate-800 mt-1">${name}</h3>
+                            <p class="text-sm text-slate-600 mt-2 max-w-md mx-auto">
+                                Ha recorrido con alegría la <strong>Ruta de Encuentro y Amistad</strong> y está listo para celebrar el Sacramento de la Reconciliación antes de su Primera Comunión.
+                            </p>
+                            <div class="mt-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+                                <strong>Mi compromiso elegido:</strong><br>
+                                "<span id="diploma-purpose">${appState.chosenPurpose}</span>"
+                            </div>
+
+                            <div class="mt-5 flex flex-wrap justify-center gap-3">
+                                <button type="button" id="finish-all-btn" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm shadow-md transition cursor-pointer">
+                                    ⭐ Desbloquear Última Tarjeta
+                                </button>
+                                <button type="button" id="whatsapp-share-btn" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm shadow-md transition flex items-center gap-2 cursor-pointer">
+                                    <span>📲 Compartir logro por WhatsApp</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-start">
+                        <button type="button" onclick="selectModule(4, true)" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
+                            ← Anterior
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachModule5Events() {
+            document.querySelectorAll('.purpose-radio').forEach(rad => {
+                rad.addEventListener('change', (e) => {
+                    appState.chosenPurpose = e.target.value;
+                    const dp = document.getElementById('diploma-purpose');
+                    if (dp) dp.textContent = appState.chosenPurpose;
+                });
+            });
+
+            document.getElementById('finish-all-btn').addEventListener('click', () => {
+                completeModule(5);
+            });
+
+            document.getElementById('whatsapp-share-btn').addEventListener('click', () => {
+                const msg = `¡Hola! Soy *${appState.userName}* ✨ Completé mi *Ruta de Encuentro y Amistad* para prepararme a mi Primera Reconciliación.\n\n🌱 *Mi compromiso:* "${appState.chosenPurpose}"\n\n¡Estoy muy feliz de acercarme al abrazo de Jesús!`;
+                const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+            });
+        }
+
+        // ============================================================================
+        // 6. INICIALIZACIÓN Y EVENTOS GLOBALES
+        // ============================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Formulario de inicio (Registro del nombre)
+            const startForm = document.getElementById('start-form');
+            startForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const input = document.getElementById('child-name');
+                const rawName = input.value.trim();
+                if (!rawName) {
+                    showToast("Por favor escribe tu nombre para empezar.", "warning");
+                    return;
+                }
+
+                appState.userName = rawName;
+                document.getElementById('header-user-name').textContent = rawName;
+
+                // Cambiar de pantalla de bienvenida a la ruta principal
+                document.getElementById('welcome-screen').classList.add('hidden');
+                const mainApp = document.getElementById('main-app');
+                mainApp.classList.remove('hidden');
+                mainApp.classList.add('flex');
+
+                // Mostrar botón flotante de ayuda rápida
+                document.getElementById('floating-leo-container').classList.remove('hidden');
+
+                playSuccessSound();
+                selectModule(1, false);
+                updateProgressHeader();
+            });
+
+            // Botón de consejo de Leo
+            document.getElementById('leo-tip-btn').addEventListener('click', () => {
+                const randomTip = leoTips[Math.floor(Math.random() * leoTips.length)];
+                updateLeoMessage(`💡 <strong>Consejo de Leo:</strong> ${randomTip}`);
+            });
+
+            // Botón de música ambiental
+            document.getElementById('music-toggle-btn').addEventListener('click', toggleAmbientMusic);
+
+            // Botón flotante de dudas rápidas
+            const toggleFloatingBtn = document.getElementById('toggle-floating-leo');
+            const closeFloatingBtn = document.getElementById('close-floating-leo');
+            const floatingBox = document.getElementById('floating-leo-box');
+
+            toggleFloatingBtn.addEventListener('click', () => {
+                floatingBox.classList.toggle('hidden');
+            });
+            closeFloatingBtn.addEventListener('click', () => {
+                floatingBox.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.faq-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const ansBox = document.getElementById('faq-answer-box');
+                    ansBox.textContent = btn.dataset.ans;
+                    ansBox.classList.remove('hidden');
+                });
+            });
+
+            // Cerrar modal de tarjeta desbloqueada y avanzar al siguiente módulo
+            document.getElementById('close-modal-btn').addEventListener('click', () => {
+                const modal = document.getElementById('unlock-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+
+                if (appState.currentModule < 5) {
+                    selectModule(appState.currentModule + 1, true);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
